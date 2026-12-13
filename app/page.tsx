@@ -20,7 +20,7 @@ import { SystemReadout } from "@/components/system-readout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
-import { contributions, projects, publications, repositories, upstreamProjects } from "@/lib/portfolio-data";
+import { contributions, openSourceActivity, projects, publications, repositories, upstreamProjects } from "@/lib/portfolio-data";
 import { profile, testimonials } from "@/lib/profile";
 
 const featuredSlugs = ["amazon-applied-science", "decode", "doculens-ai", "taxonomy-evaluation-research"];
@@ -242,7 +242,9 @@ export default function Home() {
                         rel="noreferrer"
                         target="_blank"
                       >
-                        <Image alt="" className="size-11 shrink-0 rounded-xl border border-border object-cover" height={44} src={project.logo} width={44} />
+                        {project.logo && (
+                          <Image alt="" className="size-11 shrink-0 rounded-xl border border-border object-cover" height={44} src={project.logo} width={44} />
+                        )}
                         <span className="min-w-0">
                           <span className="block truncate text-base font-bold tracking-[-0.025em] transition group-hover:text-accent">{project.name}</span>
                           <span className="mt-0.5 block text-[13px] text-muted">
@@ -250,6 +252,24 @@ export default function Home() {
                             {project.merged} merged
                           </span>
                         </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <Card className="mb-5 p-6 sm:p-7">
+                <CardLabel>Recent upstream activity</CardLabel>
+                <ul className="mt-4 divide-y divide-border">
+                  {openSourceActivity.map((item) => (
+                    <li className="py-3.5 first:pt-0 last:pb-0" key={item.href}>
+                      <a className="group block" href={item.href} rel="noreferrer" target="_blank">
+                        <span className="block font-semibold transition group-hover:text-accent">{item.title} ↗</span>
+                        <span className="mt-1 block text-sm text-muted">
+                          {item.repo} #{item.number} · {item.kind === "pull" ? "Open PR" : "Issue filed"}
+                        </span>
+                        <span className="mt-1 block text-sm leading-6 text-muted">{item.summary}</span>
                       </a>
                     </li>
                   ))}

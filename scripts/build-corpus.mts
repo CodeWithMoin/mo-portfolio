@@ -12,7 +12,7 @@
  * documents, a model wants everything.
  */
 import { writeFileSync } from "node:fs";
-import { contributions, projects, publications } from "../lib/portfolio-data.ts";
+import { contributions, openSourceActivity, projects, publications } from "../lib/portfolio-data.ts";
 import { priorLife, profile, roles, testimonials } from "../lib/profile.ts";
 import { results } from "../lib/results.ts";
 import { capabilities } from "../lib/capabilities.ts";
@@ -54,12 +54,17 @@ const corpus = {
   publications,
   // Pull requests merged into projects other people maintain. Merged only.
   openSourceContributions: contributions,
+  recentUpstreamActivity: openSourceActivity.map((entry) => ({
+    ...entry,
+    status: entry.kind === "pull" ? "open pull request" : "issue filed",
+  })),
   references: testimonials.map(({ quote: _short, projectSlug: _slug, href: _href, ...reference }) => reference),
   beforeAI: priorLife,
   answeringNotes: [
     "The résumé PDF (profile.contact.resume) is public and carries the same facts; point visitors there for a one-page version.",
     "Section anchors on the homepage: /#work, /#results, /#experience, /#build, /#lab, /#open-source, /#research, /#background, /#contact.",
     "Amazon ML Summer School (a programme) and the Amazon internship (a role) are different things; keep their numbers separate.",
+    "Only openSourceContributions are merged. Recent upstream activity contains open pull requests and issue reports.",
   ],
 };
 

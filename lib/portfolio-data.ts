@@ -1141,8 +1141,8 @@ export const repositories: {
 ];
 
 /**
- * Fixes merged into projects other people maintain. Merged only: an open pull
- * request is a proposal, not a contribution, so it is not listed until it lands.
+ * Fixes merged into projects other people maintain. The merged count uses
+ * this list; open proposals and issue reports are tracked separately.
  */
 export const contributions: {
   /** owner/name, as it reads on GitHub. */
@@ -1158,6 +1158,28 @@ export const contributions: {
   merged: string;
   href: string;
 }[] = [
+  {
+    repo: "Arize-ai/openinference",
+    maintainer: "Arize's open standard and instrumentation for tracing AI applications",
+    number: 3797,
+    title: "Streamed traces now retain the full refusal and reasoning text",
+    summary:
+      "OpenAI-compatible streams could split refusal or reasoning text across chunks, but traces kept only the last fragment. Both fields now accumulate until the stream finishes.",
+    language: "Python",
+    merged: "2026-10-22",
+    href: "https://github.com/Arize-ai/openinference/pull/3797",
+  },
+  {
+    repo: "neuml/txtai",
+    maintainer: "NeuML's open-source semantic search framework",
+    number: 1350,
+    title: "Reranking returns an empty result when a search finds no matches",
+    summary:
+      "An empty search result reached the similarity model and raised an IndexError. The reranker now skips scoring empty results, including empty queries within a batch.",
+    language: "Python",
+    merged: "2026-10-07",
+    href: "https://github.com/neuml/txtai/pull/1350",
+  },
   {
     repo: "ml-explore/mlx",
     maintainer: "Apple's array framework for Apple silicon",
@@ -1215,8 +1237,52 @@ export const contributions: {
   },
 ];
 
+export const openSourceActivity: {
+  repo: string;
+  number: number;
+  kind: "pull" | "issues";
+  title: string;
+  summary: string;
+  href: string;
+}[] = [
+  {
+    repo: "pipecat-ai/pipecat",
+    number: 7392,
+    kind: "pull",
+    title: "Keep pending transcripts in the same voice turn",
+    summary: "Gives a pending speech-to-text result a bounded grace period so the bot doesn’t answer half an utterance.",
+    href: "https://github.com/pipecat-ai/pipecat/pull/7392",
+  },
+  {
+    repo: "ParadevAI/Paradev",
+    number: 10319,
+    kind: "pull",
+    title: "Add MCP tools for uploading and deleting attachments",
+    summary: "Exposes attachment upload and deletion through the existing workspace permissions.",
+    href: "https://github.com/ParadevAI/Paradev/pull/10319",
+  },
+  {
+    repo: "copperheadhq/copperhead",
+    number: 262,
+    kind: "pull",
+    title: "Include working demo examples in the npm package",
+    summary: "Ships the examples the demo expects and tests their presence in the npm tarball.",
+    href: "https://github.com/copperheadhq/copperhead/pull/262",
+  },
+  {
+    repo: "hyscaler/HyCanvas",
+    number: 101,
+    kind: "issues",
+    title: "Report a direct-upload retry failure",
+    summary: "Traces how a database write failure after object promotion makes a retry fail and leaves the uploaded bytes untracked.",
+    href: "https://github.com/hyscaler/HyCanvas/issues/101",
+  },
+];
+
 /** How each upstream project is shown in the "Contributed to" strip, keyed by owner/name. */
-export const upstreamProjects: Record<string, { name: string; by: string; logo: string }> = {
+export const upstreamProjects: Record<string, { name: string; by: string; logo?: string }> = {
+  "Arize-ai/openinference": { name: "OpenInference", by: "Arize" },
+  "neuml/txtai": { name: "txtai", by: "NeuML" },
   "ml-explore/mlx": { name: "MLX", by: "Apple", logo: "/contrib/ml-explore.png" },
   "huggingface/speech-to-speech": { name: "speech-to-speech", by: "Hugging Face", logo: "/contrib/huggingface.png" },
   "comet-ml/opik": { name: "Opik", by: "Comet", logo: "/contrib/comet-ml.png" },
