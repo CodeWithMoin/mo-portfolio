@@ -10,7 +10,7 @@
 import { existsSync } from "node:fs";
 import { capabilities, projectsFor } from "../lib/capabilities.ts";
 import { primaryNav, sectionOrder, AUDIENCES } from "../lib/audience.ts";
-import { contributions, projects, publications, upstreamProjects } from "../lib/portfolio-data.ts";
+import { contributions, openSourceActivity, projects, publications, upstreamProjects } from "../lib/portfolio-data.ts";
 import { ask, index } from "../lib/knowledge.ts";
 import { buildIndex, search, tokenize, type Doc } from "../lib/retrieval.ts";
 import { roles, testimonials } from "../lib/profile.ts";
@@ -67,11 +67,17 @@ for (const contribution of contributions) {
 // The strip renders a tile per repo; a repo with no entry would render blank.
 for (const repo of new Set(contributions.map((c) => c.repo))) {
   check(`upstream ${repo}: has a display entry`, repo in upstreamProjects);
-  if (repo in upstreamProjects) {
-    check(`upstream ${repo}: logo exists`, existsSync(new URL(`../public${upstreamProjects[repo].logo}`, import.meta.url)), upstreamProjects[repo].logo);
+  const logo = upstreamProjects[repo]?.logo;
+  if (logo) {
+    check(`upstream ${repo}: logo exists`, existsSync(new URL(`../public${logo}`, import.meta.url)), logo);
   }
 }
-check("contributions are unique", new Set(contributions.map((c) => c.href)).size === contributions.length);
+for (const item of openSourceActivity) {
+  check(`activity ${item.repo} #${item.number}: link matches repo, kind, and number`,
+    item.href === `https://github.com/${item.repo}/${item.kind}/${item.number}`, item.href);
+}
+const upstreamLinks = [...contributions, ...openSourceActivity].map((item) => item.href);
+check("upstream links are unique", new Set(upstreamLinks).size === upstreamLinks.length);
 
 // A technology on a project but in no stack group renders nowhere, silently.
 {

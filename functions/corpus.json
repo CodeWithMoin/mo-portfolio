@@ -1257,6 +1257,26 @@
   ],
   "openSourceContributions": [
     {
+      "repo": "Arize-ai/openinference",
+      "maintainer": "Arize's open standard and instrumentation for tracing AI applications",
+      "number": 3797,
+      "title": "Streamed traces now retain the full refusal and reasoning text",
+      "summary": "OpenAI-compatible streams could split refusal or reasoning text across chunks, but traces kept only the last fragment. Both fields now accumulate until the stream finishes.",
+      "language": "Python",
+      "merged": "2026-10-22",
+      "href": "https://github.com/Arize-ai/openinference/pull/3797"
+    },
+    {
+      "repo": "neuml/txtai",
+      "maintainer": "NeuML's open-source semantic search framework",
+      "number": 1350,
+      "title": "Reranking returns an empty result when a search finds no matches",
+      "summary": "An empty search result reached the similarity model and raised an IndexError. The reranker now skips scoring empty results, including empty queries within a batch.",
+      "language": "Python",
+      "merged": "2026-10-07",
+      "href": "https://github.com/neuml/txtai/pull/1350"
+    },
+    {
       "repo": "ml-explore/mlx",
       "maintainer": "Apple's array framework for Apple silicon",
       "number": 4546,
@@ -1305,6 +1325,44 @@
       "language": "TypeScript",
       "merged": "2026-09-17",
       "href": "https://github.com/copperheadhq/copperhead/pull/269"
+    }
+  ],
+  "recentUpstreamActivity": [
+    {
+      "repo": "pipecat-ai/pipecat",
+      "number": 7392,
+      "kind": "pull",
+      "title": "Keep pending transcripts in the same voice turn",
+      "summary": "Gives a pending speech-to-text result a bounded grace period so the bot doesn’t answer half an utterance.",
+      "href": "https://github.com/pipecat-ai/pipecat/pull/7392",
+      "status": "open pull request"
+    },
+    {
+      "repo": "ParadevAI/Paradev",
+      "number": 10319,
+      "kind": "pull",
+      "title": "Add MCP tools for uploading and deleting attachments",
+      "summary": "Exposes attachment upload and deletion through the existing workspace permissions.",
+      "href": "https://github.com/ParadevAI/Paradev/pull/10319",
+      "status": "open pull request"
+    },
+    {
+      "repo": "copperheadhq/copperhead",
+      "number": 262,
+      "kind": "pull",
+      "title": "Include working demo examples in the npm package",
+      "summary": "Ships the examples the demo expects and tests their presence in the npm tarball.",
+      "href": "https://github.com/copperheadhq/copperhead/pull/262",
+      "status": "open pull request"
+    },
+    {
+      "repo": "hyscaler/HyCanvas",
+      "number": 101,
+      "kind": "issues",
+      "title": "Report a direct-upload retry failure",
+      "summary": "Traces how a database write failure after object promotion makes a retry fail and leaves the uploaded bytes untracked.",
+      "href": "https://github.com/hyscaler/HyCanvas/issues/101",
+      "status": "issue filed"
     }
   ],
   "references": [
@@ -1364,6 +1422,7 @@
   "answeringNotes": [
     "The résumé PDF (profile.contact.resume) is public and carries the same facts; point visitors there for a one-page version.",
     "Section anchors on the homepage: /#work, /#results, /#experience, /#build, /#lab, /#open-source, /#research, /#background, /#contact.",
-    "Amazon ML Summer School (a programme) and the Amazon internship (a role) are different things; keep their numbers separate."
+    "Amazon ML Summer School (a programme) and the Amazon internship (a role) are different things; keep their numbers separate.",
+    "Only openSourceContributions are merged. Recent upstream activity contains open pull requests and issue reports."
   ]
 }

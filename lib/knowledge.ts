@@ -1,5 +1,5 @@
 import { profile, roles, priorLife, testimonials } from "@/lib/profile";
-import { contributions, projects, publications } from "@/lib/portfolio-data";
+import { contributions, openSourceActivity, projects, publications } from "@/lib/portfolio-data";
 import { buildIndex, search, type Doc, type Scored } from "@/lib/retrieval";
 
 /**
@@ -75,6 +75,14 @@ const docs: Doc[] = [
       contribution.language,
       "open source upstream contribution pull request merged fix",
     ].join(" "),
+  })),
+  ...openSourceActivity.map<Doc>((item) => ({
+    id: `upstream-activity:${item.repo}#${item.number}`,
+    kind: "contribution",
+    title: `${item.repo} #${item.number}`,
+    href: item.href,
+    snippet: `${item.kind === "pull" ? "Open pull request" : "Issue filed"}. ${item.title}.`,
+    body: `${item.repo} ${item.title} ${item.summary}`,
   })),
   ...priorLife.map<Doc>((entry) => ({
     id: `background:${entry.id}`,
